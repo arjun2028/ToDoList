@@ -16,8 +16,42 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        let window=UIWindow(windowScene: windowScene)
+        let rootVC=ViewController()
+        
+        let navigationContoller=UINavigationController(rootViewController: rootVC)
+        window.rootViewController=createTabBar()
+        window.makeKeyAndVisible()
+        self.window=window
+        
     }
+    
+    
+    func createTodoItemsNavigationController()->UINavigationController{
+        let searchVC=TodoItems()
+            searchVC.title="To-do"
+        searchVC.tabBarItem=UITabBarItem(tabBarSystemItem: .mostRecent, tag: 0)
+            
+            return UINavigationController(rootViewController: searchVC)
+        }
+        
+        func createDoneItemsNaviggationController()->UINavigationController{
+            let favouriteVC=DoneItems()
+            favouriteVC.title="Done"
+            favouriteVC.tabBarItem=UITabBarItem(tabBarSystemItem: .featured, tag: 1)
+            
+            return UINavigationController(rootViewController: favouriteVC)
+        }
+        
+        
+        func createTabBar()->UITabBarController{
+            let tabbar=UITabBarController()
+            UITabBar.appearance().tintColor = .green
+            tabbar.viewControllers=[createTodoItemsNavigationController(),createDoneItemsNaviggationController()]
+            
+            return tabbar
+        }
 
     func sceneDidDisconnect(_ scene: UIScene) {
         // Called as the scene is being released by the system.
